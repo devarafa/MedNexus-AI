@@ -1,0 +1,79 @@
+/* Styles for pages migrated from project 2 (Home, Study, Body Systems Atlas). Shared primitives (.card, .btn, .chip, .tabs, ...) come from global.css. */
+:root{--navy:#0a2060;--navy-2:#143a96;--blue:#2f6fd0;--sky:#0aa5ee;--sky-d:#0771ad;--sky-l:#e3f4fd;--mint:#14967f;--mint-l:#ddf4ef;--red:#c93a47;--red-l:#fdeaec;--hl:#ffcf5c;
+--art-1:#0aa5ee;--art-2:#8fd5f7;--art-3:#cdeafb;--art-4:#3f7fd8;--art-5:#8fe3d3;--shadow:var(--shadow-sm)}
+.btn--ok{background:var(--mint);border-color:var(--mint);color:#fff}.btn--danger{background:#fff;border-color:var(--red);color:var(--red)}.btn--danger:hover{background:var(--red-l)}
+.row-between{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.icon-btn--bare{border:0;background:none;width:32px;height:32px;margin:0}
+.x-hero{position:relative;overflow:hidden;background:radial-gradient(1200px 400px at 85% -10%,#cfeafb 0,transparent 60%),linear-gradient(180deg,#e6f3fc,#f3f8fc);padding:56px 0 40px}
+.x-hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;opacity:.35;mask-image:linear-gradient(180deg,#000,transparent 80%)}
+.x-hero>*{position:relative}
+.ecg{position:absolute!important;inset-inline:0;top:8px;width:100%;height:56px;opacity:.28}
+.ecg path{fill:none;stroke:var(--sky);stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:0;vector-effect:non-scaling-stroke}
+@media(prefers-reduced-motion:no-preference){.ecg path{animation:ecg 2.6s ease-out both}}
+.x-hero__grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;margin-bottom:32px}
+.tod{padding:24px;margin:0}.tod h2{font-size:1.9rem;margin:.6rem 0 .25rem}
+.blocks{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.block{display:flex;flex-direction:column;gap:2px;border-radius:12px;padding:10px 14px;border:1.5px solid;min-width:84px}
+.block strong{font-size:1.05rem}.block span{font-size:13px}.block small{font-size:11px;opacity:.75}
+.block--prefix{background:var(--sky-l);border-color:var(--sky);color:var(--navy)}
+.block--root{background:var(--navy);border-color:var(--navy);color:#fff}
+.block--suffix{background:var(--mint-l);border-color:var(--mint);color:#0b5f50}
+.hero__search{padding:24px;margin:0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px;padding:0;list-style:none}
+.feature{padding:24px;display:flex;flex-direction:column;gap:4px}.feature h3{margin-top:8px}.feature a{margin-top:auto;font-weight:700;font-size:14px}
+.band{background:#fff;padding:56px 0;margin-top:56px;border-block:1px solid var(--line)}
+.checks{list-style:none;padding:0;display:grid;gap:8px}.checks li{display:flex;gap:10px;align-items:center}.checks svg{color:var(--mint)}
+.cta{display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap}
+.sys-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:20px}
+.sys-card{display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px 10px;margin:0;color:var(--navy);text-align:center}.sys-card:hover{border-color:var(--sky)}
+.sys-card__art svg,.sys-tabs__art svg{height:84px;width:100%;pointer-events:none}.sys-card__art svg .part,.sys-tabs__art svg .part{cursor:inherit}
+.sys-tabs{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-bottom:20px}
+.sys-tabs button{flex:none;width:118px;display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 8px;font-size:13px;font-weight:600;color:var(--ink)}
+.sys-tabs .on{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.sys-tabs__art svg{height:56px}
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.viewer__art{padding:16px;margin:0;background:radial-gradient(circle at 50% 40%,#fff,var(--sky-l))}.viewer__art svg{width:100%;height:auto;max-height:520px;display:block}
+.parts{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.parts button{display:flex;flex-direction:column;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:6px 12px;font-weight:600;color:var(--ink);text-align:start}
+.parts button small{font-weight:400;color:var(--muted);font-size:11px}
+.parts .on{background:var(--hl);border-color:#e0a800}.part-card{margin-top:0}
+.progress{height:8px;background:var(--blue-l);border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:var(--mint);transition:width .3s}
+.flash{width:100%;min-height:240px;margin:12px 0;border:1.5px solid var(--line);border-radius:20px;background:#fff;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:28px;text-align:center;color:var(--ink)}
+.flash strong{font-size:clamp(1.6rem,4vw,2.4rem);color:var(--navy)}.flash p{font-size:1.15rem;margin:0}
+.flash--back{background:linear-gradient(160deg,var(--sky-l),#fff);border-color:var(--sky)}
+.opts{display:grid;gap:10px;margin:14px 0}
+.opt{text-align:start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 16px;color:var(--ink)}.opt:hover:not(:disabled){border-color:var(--sky);background:var(--sky-l)}
+.opt.right{background:var(--mint-l);border-color:var(--mint)}.opt.wrong{background:var(--red-l);border-color:var(--red)}.opt.dim{opacity:.55}
+.explain{background:var(--bg);border-radius:12px;padding:14px 16px}.explain--ok{background:var(--mint-l)}.explain .btn{margin-top:12px}
+.score{font-size:4rem;font-weight:800;color:var(--navy);line-height:1}.score span{color:var(--muted);font-size:2rem}
+.row-filter{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.row-filter .x-field{max-width:320px;margin:0}
+.table-wrap{overflow-x:auto}
+.roots{width:100%;border-collapse:collapse}.roots th,.roots td{text-align:start;padding:10px 16px;border-top:1px solid var(--line);font-size:14px}.roots tr:first-child th,.roots tr:first-child td{border-top:0}
+.roots th{white-space:nowrap}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:8px}
+.dot--prefix{background:var(--sky)}.dot--root{background:var(--navy)}.dot--suffix{background:var(--mint)}
+@media(max-width:1000px){.sys-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){.split,.x-hero__grid,.grid3,.viewer{grid-template-columns:1fr}}
+@media(max-width:720px){.sys-grid{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:no-preference){.btn,.tabs button,.chip,.opt{transition:background .15s,border-color .15s,color .15s}}
+.grid-auto{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.sys-tabs .on{border-color:var(--teal-d);box-shadow:inset 0 0 0 1px var(--teal-d)}
+.x-hero .wrap{position:relative}
+
+@keyframes ecg{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+/* Body-system illustrations (SVG injected as markup, so these classes are not in any className) */
+.part{fill:var(--tone);stroke:var(--navy);stroke-width:2.5;stroke-linejoin:round;cursor:pointer;transition:fill .15s,stroke .15s}
+.part.line{fill:none;stroke:var(--tone);stroke-width:7;stroke-linecap:round}
+.part:hover{filter:brightness(.93)}
+.part.on{fill:var(--hl)}.part.line.on{stroke:var(--hl)}
+.sys-card__art svg .part,.sys-tabs__art svg .part{cursor:inherit}
+.sys-card__art svg,.sys-tabs__art svg{pointer-events:none}
+@media(max-width:900px){.x-hero__grid{grid-template-columns:1fr}}
+
+/* inputs and list rows used by Study (Y's .field is a <label> wrapper and .link-row is an arrow link) */
+.x-field{display:block;width:100%;border:1.5px solid var(--line-2);border-radius:var(--r-sm);padding:11px 14px;font:inherit;color:var(--ink);background:var(--surface);margin-bottom:10px}
+.x-field:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 3px rgba(10,165,238,.16)}
+textarea.x-field{resize:vertical}
+.x-row{padding:10px 0;border-top:1px solid var(--line);font-size:14px}.x-row:first-child{border-top:0}
+.band .measure,.cta .measure{margin-inline:0}
+.tool-card .tag{align-self:flex-start}
+@media(max-width:720px){.cta{flex-direction:column;align-items:center;text-align:center}.cta .measure{margin-inline:auto}}
