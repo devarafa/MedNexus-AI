@@ -4,6 +4,7 @@ const BASE = import.meta.env.VITE_API_URL || '';
 async function request(path, options) {
   const res = await fetch(`${BASE}/api/${path}`, options);
   const data = await res.json().catch(() => ({}));
+  if (res.status === 401 || res.status === 402) window.dispatchEvent(new Event('paywall'));
   if (!res.ok) throw new Error(data.error || res.statusText);
   return data;
 }

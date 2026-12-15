@@ -1,5 +1,6 @@
 // Arabic dictionary. Key = the English string used in the components.
 import xAr from './ar.x.js';
+import authAr from './ar.auth.js';
 
 export default {
   ...xAr,
@@ -238,4 +239,5 @@ export default {
   'The source stays separate from AI text, in English or Arabic.': 'يبقى المصدر منفصلًا عن نص الذكاء الاصطناعي، بالإنجليزية أو العربية.',
   'Public material: NCBI MeSH · PubMed · MedlinePlus. AI text is labeled separately.': 'مواد عامة: NCBI MeSH · PubMed · MedlinePlus. ونص الذكاء الاصطناعي موسوم على حدة.',
   'Public material: NCBI MeSH · PubMed · MedlinePlus · ClinicalTrials.gov · openFDA. AI text is labeled separately.': 'مواد عامة: NCBI MeSH وPubMed وMedlinePlus وClinicalTrials.gov وopenFDA. ونص الذكاء الاصطناعي موسوم على حدة.',
+  ...authAr,
 };

@@ -1,10 +1,14 @@
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { authRoutes, premiumGate } from './auth.js';
 import { searchTerms } from './services/mesh.js';
 import { searchResearch, getAbstract } from './services/pubmed.js';
 import { searchHealth } from './services/medlineplus.js';
-import { explain, toEnglishTerm, chat, summarize, aiStatus, quiz, breakdown } from './services/ai.js';
+import { explain, toEnglishTerm, chat, summarize, aiStatus, quiz, breakdown, aiConfigSummary } from './services/ai.js';
 import { analyzeXray, xrayImage } from './services/xray.js';
 import { searchTrials, getTrial } from './services/trials.js';
 import { searchDrugs } from './services/drugs.js';
@@ -12,6 +16,8 @@ import { httpError, cleanText, clip, signSource, verifySource } from './utils.js
 
 const app = express();
 app.disable('x-powered-by');
+// Behind Vercel or another proxy, read the visitor's real IP for rate limiting.
+if (process.env.VERCEL || process.env.TRUST_PROXY) app.set('trust proxy', 1);
 // CLIENT_ORIGIN may hold a comma-separated list. When it is not set (for
 // example on Vercel, where the frontend and API share one origin) allow any.
 const allowedOrigins = (process.env.CLIENT_ORIGIN || '')
@@ -30,7 +36,8 @@ app.use((_, res, next) => {
 // Small in-memory limiter. CORS only protects browsers; this also stops direct clients.
 const hits = new Map();
 const rateLimit = (limit, windowMs) => (req, res, next) => {
-  const key = req.ip || req.socket.remoteAddress || 'unknown';
+  // One bucket per route, so searching does not use up the login or chat limit.
+  const key = `${req.route?.path}|${req.ip || req.socket.remoteAddress}`;
   const now = Date.now();
   const bucket = hits.get(key) ?? { count: 0, reset: now + windowMs };
   if (now >= bucket.reset) Object.assign(bucket, { count: 0, reset: now + windowMs });
@@ -46,6 +53,9 @@ setInterval(() => {
   const now = Date.now();
   for (const [key, bucket] of hits) if (now >= bucket.reset) hits.delete(key);
 }, 60_000).unref();
+
+app.use('/api', authRoutes(rateLimit));
+app.use('/api', premiumGate);
 
 const handler = (fn) => async (req, res, next) => {
   try {
@@ -219,11 +229,37 @@ app.get('/api/ping', (_, res) => res.json({ ok: true }));
 
 app.use('/api', (_, res) => res.status(404).json({ error: 'Endpoint not found.' }));
 
+// `npm run build && npm start` serves the website and the API from one port.
+const dist = fileURLToPath(new URL('../dist', import.meta.url));
+if (!process.env.VERCEL && existsSync(dist)) {
+  app.use(express.static(dist));
+  app.get('*', (_, res) => res.sendFile(join(dist, 'index.html')));
+}
+
 // Centralized error handler: log details on the server, return safe messages.
+const NETWORK_CODES = new Set(['ENOTFOUND', 'ECONNRESET', 'ECONNREFUSED', 'ETIMEDOUT', 'EAI_AGAIN', 'UND_ERR_CONNECT_TIMEOUT', 'UND_ERR_SOCKET']);
+// A failed fetch() (no internet, DNS problem, firewall, or a slow service) throws a plain error.
+// Explain it instead of showing a bare "Internal server error".
+function networkProblem(err) {
+  const code = err?.cause?.code;
+  const timedOut = err?.name === 'TimeoutError' || err?.name === 'AbortError';
+  if (!timedOut && !NETWORK_CODES.has(code) && err?.message !== 'fetch failed') return null;
+  const host = err?.cause?.hostname;
+  return timedOut
+    ? 'An external service took too long to answer. Please try again.'
+    : `Could not reach ${host || 'an external service'}. Check your internet connection and try again.`;
+}
+
 app.use((err, req, res, _next) => {
-  console.error(`[${req.method} ${req.path}]`, err);
-  const status = err.status ?? (err.type === 'entity.parse.failed' ? 400 : 500);
-  const message = err.publicMessage ?? (status >= 500 ? 'Internal server error.' : err.message);
+  const network = err.status ? null : networkProblem(err);
+  const status = err.status ?? (network ? 504 : err.type === 'entity.parse.failed' ? 400 : 500);
+  // Refused logins and locked features are expected; log real failures only.
+  if (![401, 402, 403].includes(status)) console.error(`[${req.method} ${req.path}]`, err);
+  let message = err.publicMessage ?? network ?? (status >= 500 ? 'Internal server error.' : err.message);
+  // While developing locally, say what failed (the full trace is in the terminal). Never on a live site.
+  if (!err.publicMessage && !network && status >= 500 && !process.env.VERCEL && process.env.NODE_ENV !== 'production') {
+    message += ` (${err.name}: ${String(err.message).slice(0, 140)}. See the terminal.)`;
+  }
   res.status(status).json({ error: message });
 });
 
@@ -233,5 +269,11 @@ export default app;
 
 if (!process.env.VERCEL) {
   const port = process.env.PORT || 8787;
-  app.listen(port, () => console.log(`MedNexus API listening on http://localhost:${port}`));
+  app.listen(port, () => {
+    console.log(`MedNexus API listening on http://localhost:${port}`);
+    const ai = aiConfigSummary();
+    console.log(`AI provider: ${ai.provider}${ai.model ? ` (${ai.model})` : ''}`);
+    if (ai.free) console.warn('WARNING: the free Pollinations provider allows about 1 AI request per minute. Set AI_PROVIDER=gemini and GEMINI_API_KEY in .env for fast answers.');
+    else if (!ai.hasKey) console.warn('WARNING: no AI key found in .env, so AI features will fail. Run "npm run check".');
+  });
 }

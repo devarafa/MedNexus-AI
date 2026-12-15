@@ -1,0 +1,34 @@
+.header__end { display: flex; align-items: center; gap: 8px; justify-self: end; }
+.header__end .btn { min-height: 38px; padding: 7px 14px; }
+.auth, .narrow { max-width: 620px; }
+.auth__card, .stack { display: grid; gap: 14px; }
+.auth__card { max-width: 440px; width: 100%; margin-inline: auto; text-align: center; }
+.auth__card .field { text-align: start; }
+.auth__logo { height: 48px; margin-inline: auto; }
+.auth__error, .danger { color: var(--err); }
+.plans__head { text-align: center; }
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+.plan { display: flex; flex-direction: column; }
+.plan--best { border: 2px solid var(--teal); box-shadow: var(--shadow-md); }
+.plan__price b { font-size: 36px; }
+.plan ul { list-style: none; padding: 0; flex: 1; }
+.plan li { display: flex; gap: 8px; align-items: center; margin-block: 8px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0; }
+.stats dt { color: var(--muted); }
+.stats dd { margin: 0; font-size: 30px; font-weight: 700; }
+.table-scroll { overflow-x: auto; margin-block-start: 16px; }
+.users { width: 100%; min-width: 760px; border-collapse: collapse; }
+.users th, .users td { text-align: start; padding: 10px 8px; border-block-end: 1px solid var(--line); }
+.users select { font: inherit; padding: 7px; border-radius: 8px; border: 1px solid var(--line-2); }
+@media (max-width: 560px) {
+  .header__end { grid-column: 1 / -1; grid-row: 3; justify-self: center; flex-wrap: wrap; justify-content: center; }
+}
+.locked { display: grid; justify-items: center; gap: 10px; text-align: center; }
+.paywall { max-width: 420px; width: calc(100% - 32px); text-align: center; }
+.paywall::backdrop { background: rgba(10, 32, 96, .45); }
+.users .actions { margin: 0; padding: 0; border: 0; }
+@media (max-width: 560px) {
+  .header__end { gap: 6px; flex-wrap: nowrap; }
+  .header__end .btn { min-height: 32px; padding: 4px 9px; font-size: 12px; }
+  .header__end .lang button { min-width: 34px; padding: 4px 7px; font-size: 12px; }
+}

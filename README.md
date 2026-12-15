@@ -196,7 +196,7 @@ The period-by-period schedule is a provisional proposal. See the [Project Plan](
 
 The backend cannot run on GitHub Pages, so the project is deployed on **Vercel** (static frontend + serverless API).
 
-Ready-made deployment files:
+Ready-made deployment files: 
 
 - `api/[...all].js` — Vercel function that mounts the Express app.
 - `vercel.json` — Vite build output, SPA fallback that excludes `/api/*`, 60s function duration.

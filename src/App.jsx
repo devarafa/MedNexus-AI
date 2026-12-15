@@ -14,6 +14,12 @@ import SourceTool from './pages/SourceTool.jsx';
 import SystemsTool from './pages/SystemsTool.jsx';
 import Study from './pages/Study.jsx';
 import { About } from './pages/Info.jsx';
+import Paywall from './components/Paywall.jsx';
+import Auth from './pages/Auth.jsx';
+import Account from './pages/Account.jsx';
+import Premium from './pages/Premium.jsx';
+import Admin from './pages/Admin.jsx';
+import { Protected } from './context/AuthContext.jsx';
 import { useLang } from './i18n/LanguageContext.jsx';
 
 function ScrollToTop() {
@@ -34,11 +40,11 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/search" element={<Search />} />
           <Route path="/research" element={<Navigate to="/search?type=research" replace />} />
-          <Route path="/explain" element={<Explain />} />
+          <Route path="/explain" element={<Protected premium><Explain /></Protected>} />
           <Route path="/study" element={<Study />} />
           <Route path="/tools" element={<Tools />} />
-          <Route path="/tools/xray" element={<XrayTool />} />
-          <Route path="/tools/chat" element={<ChatTool />} />
+          <Route path="/tools/xray" element={<Protected premium><XrayTool /></Protected>} />
+          <Route path="/tools/chat" element={<Protected premium><ChatTool /></Protected>} />
           <Route path="/tools/trials" element={<TrialsTool />} />
           <Route path="/tools/drugs" element={<DrugTool />} />
           <Route path="/tools/terms" element={<SourceTool type="terms" />} />
@@ -49,10 +55,16 @@ export default function App() {
           <Route path="/chat" element={<Navigate to="/tools/chat" replace />} />
           <Route path="/sources" element={<Navigate to="/about#sources" replace />} />
           <Route path="/about" element={<About />} />
+          <Route path="/login" element={<Auth key="login" mode="login" />} />
+          <Route path="/register" element={<Auth key="register" mode="register" />} />
+          <Route path="/account" element={<Protected><Account /></Protected>} />
+          <Route path="/premium" element={<Premium />} />
+          <Route path="/admin" element={<Protected admin><Admin /></Protected>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
       <AiDock />
+      <Paywall />
     </div>
   );
 }
